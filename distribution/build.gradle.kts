@@ -49,7 +49,13 @@ zavarnik {
         // not its parent, so a path through a directory that does not exist yet fails at startup with
         // a raw JDBC stack trace and no mention of the directory — which is exactly how this line was
         // first written and what it cost to find out.
-        environment("KEEL_DB_PATH", layout.buildDirectory.file("aot-train-keel.db").get().asFile.path)
+        environment(
+            "KEEL_DB_PATH",
+            layout.buildDirectory
+                .file("aot-train-keel.db")
+                .get()
+                .asFile.path,
+        )
         workload { get("http://127.0.0.1:8080/items") }
     }
 }
