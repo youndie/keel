@@ -63,13 +63,14 @@ class SqliteItemStore(
             .map { row -> Item(id = row.get("id").asString(), name = row.get("name").asString()) }
 
     override suspend fun add(item: Item): Item {
-        db
-            .execute(
-                Statement
-                    .create("INSERT INTO items (id, name) VALUES (:id, :name)")
-                    .bind("id", item.id)
-                    .bind("name", item.name),
-            ).getOrThrow()
+        val _ =
+            db
+                .execute(
+                    Statement
+                        .create("INSERT INTO items (id, name) VALUES (:id, :name)")
+                        .bind("id", item.id)
+                        .bind("name", item.name),
+                ).getOrThrow()
         return item
     }
 }

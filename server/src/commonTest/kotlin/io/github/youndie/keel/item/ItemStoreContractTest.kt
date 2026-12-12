@@ -87,7 +87,7 @@ class ItemStoreContractTest {
     @Test
     fun `applying the schema twice is not an error`() =
         withStore("idempotent") { store, db ->
-            itemsSchema().forEach { db.execute(it).getOrThrow() }
+            itemsSchema().forEach { val _ = db.execute(it).getOrThrow() }
             store.add(Item(id = "still", name = "here"))
             assertEquals(1, store.all().size)
         }
@@ -124,7 +124,7 @@ class ItemStoreContractTest {
             val path = freshDatabase("reopen")
 
             openDriver(path).let { first ->
-                itemsSchema().forEach { first.execute(it).getOrThrow() }
+                itemsSchema().forEach { val _ = first.execute(it).getOrThrow() }
                 SqliteItemStore(first).add(Item(id = "durable", name = "still here"))
                 first.close()
             }
@@ -177,7 +177,7 @@ private fun withStore(
     body: suspend (ItemStore, Driver) -> Unit,
 ) = runBlocking {
     val db = openDriver(freshDatabase(name))
-    itemsSchema().forEach { db.execute(it).getOrThrow() }
+    itemsSchema().forEach { val _ = db.execute(it).getOrThrow() }
     try {
         body(SqliteItemStore(db), db)
     } finally {
