@@ -64,7 +64,7 @@ fun startKeel(settings: KeelSettings) {
                     .build(),
         )
     val store: ItemStore = SqliteItemStore(db)
-    runBlocking { itemsSchema().forEach { db.execute(it).getOrThrow() } }
+    runBlocking { itemsSchema().forEach { val _ = db.execute(it).getOrThrow() } }
 
     val server =
         embeddedServer(
